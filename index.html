@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeal College of Engineering & Research</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fc;
+    color: #172033;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+header {
+    background: white;
+    box-shadow: 0 2px 10px #0001;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.topbar {
+    background: #10244b;
+    color: white;
+    padding: 8px 5%;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5%;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #10244b;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.logo span {
+    display: block;
+    color: #e8752d;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #10244b;
+    font-weight: bold;
+    margin: 0 9px;
+}
+
+nav a:hover {
+    color: #e8752d;
+}
+
+.hero {
+    min-height: 550px;
+    background: linear-gradient(120deg, #10244b, #24518b, #e8752d);
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    padding: 80px 0;
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+    color: #e5eaf3;
+}
+
+.small-title {
+    color: #ffb16e;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.btn {
+    display: inline-block;
+    background: #e8752d;
+    color: white;
+    padding: 12px 22px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin: 5px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #c95720;
+}
+
+.stats {
+    background: #10244b;
+    color: white;
+    padding: 30px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    gap: 20px;
+}
+
+.stat h2 {
+    color: #ff9b55;
+    font-size: 30px;
+}
+
+section {
+    padding: 75px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title span {
+    color: #e8752d;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-title h2 {
+    color: #10244b;
+    font-size: 38px;
+    margin: 10px 0;
+}
+
+.section-title p {
+    color: #667085;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-box {
+    background: linear-gradient(135deg, #10244b, #e8752d);
+    color: white;
+    padding: 60px 30px;
+    border-radius: 15px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+}
+
+.about-box h2 {
+    color: white;
+    font-size: 35px;
+}
+
+.about-text h2 {
+    color: #10244b;
+    font-size: 35px;
+    margin: 10px 0;
+}
+
+.about-text p {
+    color: #667085;
+    margin: 15px 0;
+}
+
+.light-bg {
+    background: #eef2f8;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.course-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px #0002;
+}
+
+.course-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.course-card h3 {
+    color: #10244b;
+    margin-bottom: 8px;
+}
+
+.course-card p {
+    color: #667085;
+    font-size: 14px;
+}
+
+.campus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.campus-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    border-bottom: 4px solid #e8752d;
+}
+
+.campus-card h3 {
+    color: #10244b;
+    margin: 12px 0;
+}
+
+.campus-card p {
+    color: #667085;
+}
+
+.campus-icon {
+    font-size: 35px;
+}
+
+.placements {
+    background: #10244b;
+    color: white;
+}
+
+.placements h2 {
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.placements p {
+    color: #d5deeb;
+    max-width: 700px;
+}
+
+.placement-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 25px 0;
+    list-style: none;
+}
+
+.placement-list li::before {
+    content: "✓ ";
+    color: #ff9b55;
+    font-weight: bold;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.contact-card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+.contact-card h3 {
+    color: #10244b;
+    margin-bottom: 15px;
+}
+
+.contact-card p {
+    color: #667085;
+    margin: 8px 0;
+}
+
+footer {
+    background: #091a38;
+    color: white;
+    padding: 35px 0;
+}
+
+footer p {
+    color: #b7c3d5;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.copyright {
+    border-top: 1px solid #ffffff30;
+    margin-top: 25px;
+    padding-top: 15px;
+    font-size: 12px;
+    color: #b7c3d5;
+}
+
+@media(max-width: 800px) {
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .course-grid,
+    .campus-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+}
+
+@media(max-width: 550px) {
+    .course-grid,
+    .campus-grid,
+    .placement-list {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="topbar">
+        <span>Narhe, Pune, Maharashtra</span>
+        <span>020-67206000 | Contact Us</span>
+    </div>
+
+    <div class="navbar">
+        <div class="logo">
+            ZEAL COLLEGE OF ENGINEERING
+            <span>& RESEARCH, PUNE</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#courses">Courses</a>
+            <a href="#campus">Campus Life</a>
+            <a href="#placements">Placements</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HOME SECTION -->
+
+<section class="hero" id="home">
+    <div class="container hero-content">
+
+        <span class="small-title">DREAM. DISCOVER. DO.</span>
+
+        <h1>
+            Your ambition.<br>
+            Our commitment.<br>
+            A brighter future.
+        </h1>
+
+        <p>
+            Discover a place where curiosity becomes innovation,
+            and potential becomes purpose. Welcome to Zeal College
+            of Engineering & Research.
+        </p>
+
+        <a href="#courses" class="btn">Explore Programmes</a>
+        <a href="#about" class="btn">Discover Zeal</a>
+
+    </div>
+</section>
+
+<!-- STATISTICS -->
+
+<div class="stats">
+    <div class="container stats-grid">
+
+        <div class="stat">
+            <h2>2007</h2>
+            <p>College Established</p>
+        </div>
+
+        <div class="stat">
+            <h2>A+</h2>
+            <p>NAAC Accreditation</p>
+        </div>
+
+        <div class="stat">
+            <h2>10</h2>
+            <p>Undergraduate Disciplines</p>
+        </div>
+
+        <div class="stat">
+            <h2>SPPU</h2>
+            <p>Affiliated University</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+    <div class="container about-grid">
+
+        <div class="about-box">
+            <span class="small-title">A PLACE TO BELONG</span>
+            <h2>Big ideas start here.</h2>
+            <p>Narhe Campus, Pune</p>
+        </div>
+
+        <div class="about-text">
+            <span class="small-title">WELCOME TO ZEAL</span>
+
+            <h2>More than an education. A foundation for life.</h2>
+
+            <p>
+                Established in 2007, Zeal College of Engineering
+                & Research brings together academic learning,
+                hands-on experience and a spirit of innovation.
+            </p>
+
+            <p>
+                Part of Zeal Education Society, established in 1996,
+                our Narhe campus offers undergraduate engineering
+                education in an environment designed to help students grow.
+            </p>
+
+            <a href="#courses" class="btn">Explore Our Programmes</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- COURSES SECTION -->
+
+<section class="light-bg" id="courses">
+    <div class="container">
+
+        <div class="section-title">
+            <span>FIND YOUR PATH</span>
+            <h2>A World of Possibilities.</h2>
+            <p>Discover programmes that turn your passion into knowledge and skills.</p>
+        </div>
+
+        <div class="course-grid">
+
+            <div class="course-card">
+                <div class="course-icon">💻</div>
+                <h3>Computer Engineering</h3>
+                <p>Code ideas into tomorrow's possibilities.</p>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🤖</div>
+                <h3>AI & Data Science</h3>
+                <p>Discover intelligence. Turn data into impact.</p>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">⚙️</div>
+                <h3>Mechanical Engineering</h3>
+                <p>Design, develop and engineer what's next.</p>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">📡</div>
+                <h3>Electronics & Telecommunication</h3>
+                <p>Connect the world through technology.</p>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🏗️</div>
+                <h3>Civil Engineering</h3>
+                <p>Build a stronger, more sustainable world.</p>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">⚡</div>
+                <h3>Electrical Engineering</h3>
+                <p>Power innovation. Energise the future.</p>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🌐</div>
+                <h3>Information Technology</h3>
+                <p>Shape the way our digital world works.</p>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🧠</div>
+                <h3>AI & Machine Learning</h3>
+                <p>Explore the next frontier of computing.</p>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🦾</div>
+                <h3>Robotics & Automation</h3>
+                <p>Bring intelligent machines to life.</p>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🔌</div>
+                <h3>Electronics & Computer Engineering</h3>
+                <p>Connect hardware with digital innovation.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CAMPUS LIFE -->
+
+<section id="campus">
+    <div class="container">
+
+        <div class="section-title">
+            <span>LIFE BEYOND LECTURES</span>
+            <h2>Make Memories. Find Your People.</h2>
+            <p>Explore community, practical learning and sport at Zeal.</p>
+        </div>
+
+        <div class="campus-grid">
+
+            <div class="campus-card">
+                <div class="campus-icon">🎉</div>
+                <h3>A Campus Full of Energy</h3>
+                <p>Celebrate new beginnings at the Freshers Carnival.</p>
+            </div>
+
+            <div class="campus-card">
+                <div class="campus-icon">🔬</div>
+                <h3>Learn by Doing</h3>
+                <p>Explore technology through laboratories and practical learning.</p>
+            </div>
+
+            <div class="campus-card">
+                <div class="campus-icon">🏆</div>
+                <h3>Bring Your Best Game</h3>
+                <p>Build confidence and connections beyond the classroom.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PLACEMENTS -->
+
+<section class="placements" id="placements">
+    <div class="container">
+
+        <span class="small-title">FROM CAMPUS TO CAREER</span>
+
+        <h2>Your Next Chapter Starts with Zeal.</h2>
+
+        <p>
+            Industry-oriented learning and a dedicated Central
+            Placement Cell help students prepare for opportunities
+            beyond graduation.
+        </p>
+
+        <ul class="placement-list">
+            <li>Industry-oriented technical education</li>
+            <li>Central Placement Cell support</li>
+            <li>Practical learning and skill development</li>
+            <li>Innovation and project opportunities</li>
+        </ul>
+
+        <a href="#contact" class="btn">Contact Information</a>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <div class="container">
+
+        <div class="section-title">
+            <span>LET'S CONNECT</span>
+            <h2>Let's Shape Your Future.</h2>
+            <p>Find the college contact details and campus address here.</p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+                <h3>📍 Visit Our Campus</h3>
+                <p>Zeal College of Engineering & Research</p>
+                <p>Survey No. 39, Narhe-Dhayari Road,</p>
+                <p>Narhe, Pune – 411041,</p>
+                <p>Maharashtra, India</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>📞 Get in Touch</h3>
+                <p><b>Telephone:</b> 020-67206000</p>
+                <p><b>Mobile:</b> 7558666663</p>
+                <p><b>Email:</b> zcoer@zealeducation.com</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <h3>ZEAL COLLEGE OF ENGINEERING & RESEARCH</h3>
+
+        <p>Zeal Education Society · Narhe, Pune</p>
+
+        <p>
+            Survey No. 39, Narhe-Dhayari Road,
+            Narhe, Pune – 411041, Maharashtra, India
+        </p>
+
+        <div class="copyright">
+            Independent website concept · Not the official college website.
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
